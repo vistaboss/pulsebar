@@ -1,5 +1,7 @@
 # Pulsebar
 
+![Pulsebar, a Dynamic Island for Windows](https://public-files.gumroad.com/9k16c5k0k8l1a60nutwaahwk41uw)
+
 A Dynamic Island for Windows 10 and 11. A small pill at the top of your screen shows what's playing (with synced lyrics), pops up for volume, brightness, Bluetooth, battery and notifications, and opens into a file shelf, clipboard history, timer, notes and quick toggles.
 
 ## Download
