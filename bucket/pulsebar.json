@@ -1,0 +1,23 @@
+{
+    "version": "1.0.0",
+    "description": "A Dynamic Island for Windows: now playing, lyrics, timers, file shelf and more. 72-hour free trial, then paid license.",
+    "homepage": "https://github.com/vistaboss/pulsebar",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://vistik.gumroad.com/l/pulsebar_lifetime"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/vistaboss/pulsebar/releases/download/v1.0.0/PulsebarSetup.exe",
+            "hash": "422f76fda6b12efbc3ae6e2e9f83f60622a115c9d672fd9c3057f60a4e1934c2"
+        }
+    },
+    "innosetup": true,
+    "shortcuts": [["Pulsebar.exe", "Pulsebar"]],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": { "url": "https://github.com/vistaboss/pulsebar/releases/download/v$version/PulsebarSetup.exe" }
+        }
+    }
+}
