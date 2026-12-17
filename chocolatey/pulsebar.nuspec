@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>pulsebar</id>
+    <version>1.0.0</version>
+    <title>Pulsebar</title>
+    <authors>Pulsebar Apps</authors>
+    <owners>vistaboss</owners>
+    <projectUrl>https://github.com/vistaboss/pulsebar</projectUrl>
+    <licenseUrl>https://vistik.gumroad.com/l/pulsebar_lifetime</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/vistaboss/pulsebar/tree/main/chocolatey</packageSourceUrl>
+    <docsUrl>https://github.com/vistaboss/pulsebar#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/vistaboss/pulsebar/issues</bugTrackerUrl>
+    <tags>pulsebar dynamic-island now-playing media lyrics notch widget customization trial</tags>
+    <summary>A Dynamic Island for Windows.</summary>
+    <description>Pulsebar puts a small black pill at the top of your screen that shows what is playing, with lyrics, and opens into a panel with timers, notes, a file shelf, clipboard history, weather, quick toggles, volume and brightness pop-ups and Bluetooth battery levels.
+
+Everything is unlocked for a 72-hour free trial. After that, a one-time or monthly license is needed (https://vistik.gumroad.com/).</description>
+    <releaseNotes>https://github.com/vistaboss/pulsebar/releases</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
