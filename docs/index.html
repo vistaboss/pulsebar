@@ -46,6 +46,79 @@
   </div>
   <p class="small">Every feature in the trial, no card needed. Or €2.49 a month (<a href="https://vistik.gumroad.com/l/pulsebar_monthly">Monthly</a>).<br>Christmas offer, 20 to 26 December: Lifetime is €4.99 with code <b>XMAS</b>. You can buy it as a gift at checkout.</p>
 
+  <h2>Try it right here</h2>
+  <div id="demo">
+    <div id="pill" tabindex="0" aria-label="Pulsebar demo pill. Hover or tap to open.">
+      <div id="compact"><span class="art"></span><span id="ctext">Neon Tides</span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+      <div id="expanded">
+        <div class="row"><span class="art big"></span><div><b>Neon Tides</b><br><span class="dim">Lumen Arcade</span></div></div>
+        <div class="bar"><span id="prog"></span></div>
+        <div class="lyric" id="lyric">city lights are fading slow</div>
+        <div class="ctrls"><button type="button" aria-label="Previous">⏮</button><button type="button" id="pp" aria-label="Play or pause">⏸</button><button type="button" aria-label="Next">⏭</button></div>
+      </div>
+      <div id="popup"></div>
+    </div>
+    <div class="demo-btns">
+      <button type="button" data-pop="vol">🔊 Change volume</button>
+      <button type="button" data-pop="charge">🔌 Plug in charger</button>
+      <button type="button" data-pop="bt">🎧 Connect headphones</button>
+    </div>
+    <p class="small">A web mock-up of the real app: hover or tap the pill to open it, or press a button. The song is made up.</p>
+  </div>
+  <style>
+    #demo { background: radial-gradient(ellipse at top, #2a1640, #0b0b10 70%); border-radius: 16px; padding: 22px 12px 14px; text-align: center; }
+    #pill { margin: 0 auto; background: #000; border-radius: 22px; width: 220px; height: 38px; overflow: hidden; transition: width .35s cubic-bezier(.3,1.4,.5,1), height .35s cubic-bezier(.3,1.4,.5,1), border-radius .35s; position: relative; cursor: pointer; text-align: left; color: #fff; box-shadow: 0 6px 24px #0008; }
+    #pill.open { width: 340px; height: 168px; border-radius: 26px; }
+    #pill.pop { width: 280px; }
+    #compact { display: flex; align-items: center; gap: 8px; padding: 7px 12px; font-size: 13px; }
+    #ctext { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .art { width: 24px; height: 24px; border-radius: 6px; background: linear-gradient(135deg,#ff5fa2,#7b5cff); flex: none; display: inline-block; }
+    .art.big { width: 54px; height: 54px; border-radius: 12px; }
+    .eq { display: flex; gap: 2px; align-items: flex-end; height: 16px; }
+    .eq i { width: 3px; background: #ff7ac0; border-radius: 2px; animation: eq .9s infinite ease-in-out alternate; }
+    .eq i:nth-child(2) { animation-delay: .2s } .eq i:nth-child(3) { animation-delay: .4s } .eq i:nth-child(4) { animation-delay: .1s }
+    .paused .eq i { animation-play-state: paused; }
+    @keyframes eq { from { height: 3px } to { height: 16px } }
+    #expanded { display: none; padding: 14px 18px; font-size: 14px; }
+    #pill.open #compact { display: none; } #pill.open #expanded { display: block; }
+    .row { display: flex; gap: 12px; align-items: center; } .dim { color: #999; }
+    .bar { height: 4px; background: #333; border-radius: 2px; margin: 12px 0 8px; } #prog { display: block; height: 100%; width: 30%; background: #fff; border-radius: 2px; }
+    .lyric { color: #ff9ed2; font-size: 13px; min-height: 18px; }
+    .ctrls { display: flex; justify-content: center; gap: 18px; margin-top: 4px; }
+    .ctrls button { background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer; }
+    #popup { display: none; position: absolute; inset: 0; background: #000; align-items: center; gap: 10px; padding: 0 14px; font-size: 13px; }
+    #pill.pop #popup { display: flex; } #pill.pop #compact, #pill.pop #expanded { display: none; }
+    .meter { flex: 1; height: 5px; background: #333; border-radius: 3px; } .meter span { display: block; height: 100%; background: #fff; border-radius: 3px; }
+    .demo-btns { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .demo-btns button { background: #1c1c26; color: #e8e8ef; border: 1px solid #3a3a48; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  </style>
+  <script>
+  (function () {
+    var pill = document.getElementById('pill'), popup = document.getElementById('popup');
+    var lyrics = ['city lights are fading slow', 'we were running out of time', 'hold the signal, hold the line', 'neon tides will bring us home'];
+    var li = 0, p = 30, playing = true, popTimer, vol = 60;
+    function open(v) { if (!pill.classList.contains('pop')) pill.classList.toggle('open', v); }
+    pill.addEventListener('mouseenter', function () { open(true); });
+    pill.addEventListener('mouseleave', function () { open(false); });
+    pill.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON') open(!pill.classList.contains('open')); });
+    document.getElementById('pp').addEventListener('click', function () { playing = !playing; this.textContent = playing ? '⏸' : '▶'; pill.classList.toggle('paused', !playing); });
+    setInterval(function () { if (!playing) return; p = (p + 1.5) % 100; document.getElementById('prog').style.width = p + '%'; }, 400);
+    setInterval(function () { if (!playing) return; li = (li + 1) % lyrics.length; document.getElementById('lyric').textContent = lyrics[li]; }, 2600);
+    var pops = {
+      vol: function () { vol = vol >= 90 ? 30 : vol + 15; return '🔊<div class="meter"><span style="width:' + vol + '%"></span></div>' + vol; },
+      charge: function () { return '🔋<b style="color:#4ade80">Charging</b><span style="flex:1"></span>82%'; },
+      bt: function () { return '🎧<span>Headphones connected</span><span style="flex:1"></span>90%'; }
+    };
+    document.querySelectorAll('[data-pop]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        popup.innerHTML = pops[b.dataset.pop]();
+        pill.classList.remove('open'); pill.classList.add('pop');
+        clearTimeout(popTimer); popTimer = setTimeout(function () { pill.classList.remove('pop'); }, 1800);
+      });
+    });
+  })();
+  </script>
+
   <img class="hero" src="pulsebar-loop.gif" alt="Pulsebar showing now playing, lyrics and pop-ups at the top of a Windows desktop">
 
   <h2>What it does</h2>
@@ -63,6 +136,13 @@
   <p><b>How is it different from other island apps?</b> See the <a href="https://github.com/vistaboss/pulsebar/blob/main/COMPARISON.md">comparison</a>.</p>
   <p><b>What does it collect?</b> See the <a href="https://github.com/vistaboss/pulsebar/blob/main/PRIVACY.md">privacy policy</a>.</p>
   <p><b>Make videos about Windows setups?</b> Earn 35% on every sale you bring in: <a href="https://vistik.gumroad.com/affiliates">join the affiliate program</a>.</p>
+
+  <h2>Guides</h2>
+  <ul>
+    <li><a href="dynamic-island-windows-11/">How to get a Dynamic Island on Windows 11</a></li>
+    <li><a href="best-dynamic-island-apps-windows/">Best Dynamic Island apps for Windows</a></li>
+    <li><a href="spotify-lyrics-on-windows-desktop/">How to show Spotify lyrics on your Windows desktop</a></li>
+  </ul>
 
   <footer>
     Pulsebar is an independent app, not made by Apple or Microsoft.
